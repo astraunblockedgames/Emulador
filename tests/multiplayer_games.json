@@ -1,0 +1,335 @@
+{
+  "$comment": [
+    "Games for tests/multiplayer.test.cjs. Each build names a decrypted ROM under the repository.",
+    "Fixtures are save states captured with tests/capture_fixture.cjs into",
+    "tmp_test/fixtures/<ROM file name without extension, non-alphanumerics as _>/<scene>/.",
+    "lobby-host: the console is already hosting the game's local wireless room (it advertises it).",
+    "lobby-guest: the console is on the screen that lists nearby rooms.",
+    "Capture the two scenes in separate sessions so each console has its own address and ID.",
+    "Steps run after linking: 'key CODE MS', 'touch X Y [MS]' (fractions of the canvas), 'wait MS'.",
+    "A pairing [hostBuild, guestBuild] with different builds also checks cross-version play.",
+    "A build's 'match' finds its ROM by file name in a folder given with --roms DIR or AZAHAR_ROMS when 'rom' is not there (tests/game_roms.cjs).",
+    "downloadPlay: further players join the host's Download Play room (each console with the Download Play part of its own copy of the game) instead of running guest steps from a lobby; 'downloadplay' in guest steps waits for that (split.html joins a console in no room on its own).",
+    "followCheck: steps the host takes after the game started, and screen regions (fractions of the canvas) that change with them and must look alike on host and guest (mean channel difference at most 'agree'; the steps change them by at least 'differ')."
+  ],
+  "smash": {
+    "title": "Super Smash Bros. for Nintendo 3DS",
+    "builds": {
+      "full": {
+        "rom": "test_games/Smash_Bros_USA_Rev7_Decrypted.3ds",
+        "match": "Super Smash Bros.*3DS.*\\(USA\\)"
+      },
+      "kiosk": {
+        "rom": "test_games/Smash_Bros_Kiosk_Decrypted.3ds",
+        "localWireless": false,
+        "note": "The kiosk demo shows Group on its main menu, but choosing it only replays the selection animation; the demo never calls the local wireless service (checked with logFilter=Service.NWM:Debug, 2026-10-05)."
+      }
+    },
+    "host": {
+      "fixture": "lobby-host",
+      "steps": []
+    },
+    "guest": {
+      "fixture": "lobby-guest",
+      "steps": [
+        "wait 3000",
+        "key KeyA 600"
+      ]
+    },
+    "pairings": [
+      [
+        "full",
+        "full"
+      ],
+      [
+        "full",
+        "kiosk"
+      ],
+      [
+        "kiosk",
+        "full"
+      ]
+    ]
+  },
+  "mario-kart-7": {
+    "title": "Mario Kart 7",
+    "builds": {
+      "full": {
+        "rom": "test_games/Mario_Kart_7_USA_Rev1_Decrypted.3ds",
+        "match": "^Mario Kart 7"
+      }
+    },
+    "host": {
+      "fixture": null,
+      "steps": [
+        "wait 12000",
+        "key KeyA 200",
+        "wait 15000",
+        "touch 0.5 0.71 300",
+        "wait 6000",
+        "touch 0.62 0.945 300",
+        "wait 1500",
+        "key KeyA 200",
+        "wait 4000"
+      ],
+      "afterJoin": [
+        "wait 3000",
+        "touch 0.62 0.945 300",
+        "wait 1500",
+        "key KeyA 200",
+        "wait 20000",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200"
+      ]
+    },
+    "guest": {
+      "fixture": null,
+      "steps": [
+        "key KeyA 200",
+        "wait 15000",
+        "touch 0.5 0.71 300",
+        "wait 15000",
+        "touch 0.5 0.56 300",
+        "wait 2000",
+        "key KeyA 300"
+      ],
+      "afterJoin": [
+        "wait 26000",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200",
+        "wait 3000",
+        "key KeyA 200"
+      ]
+    },
+    "pairings": [
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "note": "Both consoles boot fresh. Local Multiplayer lists rooms through Download Play (dlp:FKCL), and a room's info comes from the host's dlp server thread, which save states do not restore, so lobby fixtures cannot stand in for live hosting or scanning here.",
+    "afterJoinWaitMs": 20000,
+    "syncCheck": {
+      "x": 0.165,
+      "y": 0.523,
+      "rowHeight": 0.0573,
+      "rows": 8,
+      "width": 0.03,
+      "samples": 12,
+      "intervalMs": 4000,
+      "threshold": 40,
+      "holdKeys": [
+        "KeyA"
+      ],
+      "minShare": 0.6,
+      "readyTimeoutMs": 150000,
+      "rowInset": 0.2,
+      "minRowsAgree": 6,
+      "readyX": 0.155,
+      "readyWidth": 0.05
+    }
+  },
+  "mario-kart-7-download-play": {
+    "title": "Mario Kart 7 (Download Play guest)",
+    "builds": {
+      "full": {
+        "rom": "test_games/Mario_Kart_7_USA_Rev1_Decrypted.3ds",
+        "match": "^Mario Kart 7"
+      }
+    },
+    "downloadPlay": true,
+    "host": {
+      "fixture": null,
+      "steps": [
+        "wait 12000",
+        "key KeyA 200",
+        "wait 15000",
+        "touch 0.5 0.71 300",
+        "wait 6000",
+        "touch 0.62 0.945 300",
+        "wait 1500",
+        "key KeyA 200",
+        "wait 4000"
+      ],
+      "afterJoin": [
+        "wait 3000",
+        "touch 0.62 0.945 300",
+        "wait 1500",
+        "key KeyA 200"
+      ]
+    },
+    "guest": {
+      "fixture": null,
+      "steps": [
+        "downloadplay"
+      ]
+    },
+    "pairings": [
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "note": "Player 2 is left alone on the title while Player 1 creates a Local Multiplayer room, which also takes Download Play players: split.html joins Player 2 to it on its own, and when Player 1 starts, Player 2 runs Mario Kart 7's Download Play child."
+  },
+  "mario-party-island-tour": {
+    "title": "Mario Party: Island Tour",
+    "builds": {
+      "full": {
+        "rom": "test_games/Mario_Party_Island_Tour_USA_Decrypted.3ds",
+        "match": "^Mario Party - Island Tour"
+      }
+    },
+    "downloadPlay": true,
+    "host": {
+      "fixture": null,
+      "steps": [
+        "wait 6000",
+        "touch 0.5 0.79 300",
+        "wait 4000",
+        "touch 0.5 0.79 300",
+        "wait 8000"
+      ],
+      "afterJoin": [
+        "wait 2000",
+        "touch 0.70 0.965 300"
+      ]
+    },
+    "guest": {
+      "fixture": null,
+      "steps": [
+        "wait 75000",
+        "downloadplay"
+      ]
+    },
+    "pairings": [
+      [
+        "full",
+        "full"
+      ]
+    ],
+    "note": "Multiplayer is Download Play only: the host's Multiplayer button opens a lobby that others join from the 3DS HOME Menu. Steps: two taps on Multiplayer (the first can land while the title screen is still loading), then End in the lobby once every guest is listed. The dump decrypts only the main partition; the Download Play child is installed from the still-encrypted partition 2 on each guest. The guest idles 75 s on the title before joining: Mario Party's attract intro (3D characters with shadows) then plays, which stopped the accelerated renderer with 'RuntimeError: null function' before shadow passes were skipped on WebGL2. followCheck: on the Main Menu after the game starts, the host picks Party, then Minigames; the guest's top screen shows the same description box.",
+    "followCheck": {
+      "steps": [
+        "touch 0.29 0.69 300",
+        "touch 0.66 0.69 300"
+      ],
+      "rects": [
+        [
+          0.159,
+          0.375,
+          0.43,
+          0.1
+        ]
+      ],
+      "agree": 12,
+      "differ": 25
+    }
+  }
+}
